@@ -1,0 +1,126 @@
+<!doctype html>
+<!--
+  Wyschnegradsky, Manual of Quarter-Tone Harmony: the examples, playable on the page.
+
+  A self-contained static site (GitHub Pages ready): every path is relative.
+    css/book.css        the look
+    js/book.data.js     the pages and the examples (made by tools/wyschnegradsky/build_book_site.py)
+    js/book.js          the viewer
+    pages/  audio/  bach/   the scans, the renders, the bach.roll files
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quarter-Tone Harmony Examples</title>
+  <meta name="description" content="The examples of Ivan Wyschnegradsky's Manual of Quarter-Tone Harmony, playable beside the notation as printed.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230f6b5c'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/book.css?v=6">
+</head>
+<body>
+  <header class="bar">
+    <div class="bar-title">
+      <span class="bar-author">Wyschnegradsky</span>
+      <span class="bar-book">Manual of Quarter-Tone Harmony</span>
+    </div>
+
+    <nav class="bar-nav" aria-label="Pages">
+      <button class="nav-btn" id="prev" aria-label="Previous page" title="Previous page (←)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <span class="nav-label" id="page-label" aria-live="polite">Cover</span>
+      <button class="nav-btn" id="next" aria-label="Next page" title="Next page (→)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </nav>
+
+    <div class="bar-actions">
+      <button class="pill" id="play-page" title="Play every example on this page, in reading order">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+        <span>Play page</span>
+      </button>
+      <button class="nav-btn" id="about-open" aria-label="About this site" title="About">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- the scanned page, with the hotspots laid over it -->
+    <section class="stage" aria-label="Page">
+      <div class="sheet" id="sheet">
+        <img id="page-img" alt="" draggable="false">
+        <div class="layer" id="layer"></div>
+      </div>
+    </section>
+
+    <!-- the examples of this page, as a list -->
+    <aside class="panel" aria-label="Examples on this page">
+      <h2 class="panel-head" id="panel-head">On this page</h2>
+      <ol class="ex-list" id="ex-list"></ol>
+      <p class="panel-empty" id="panel-empty" hidden></p>
+      <div class="now" id="now" hidden>
+        <div class="now-label">Now playing</div>
+        <div class="now-title" id="now-title"></div>
+        <div class="now-time" id="now-time"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- every page, small -->
+  <nav class="strip" id="strip" aria-label="All pages"></nav>
+
+  <dialog class="about" id="about">
+    <form method="dialog">
+      <h2>About</h2>
+      <p>
+        The examples of Ivan Wyschnegradsky's <em>Manual of Quarter-Tone Harmony</em>
+        (edited by Noah Kaplan, translated by Rosalie Kaplan, Underwolf), shown as printed,
+        each with a play button beside it.
+      </p>
+      <p>
+        The examples were transcribed from the scans and played by Pianoteq 9
+        (Steinway D) as <strong>two pianos a quarter tone apart</strong>, the composer's own setup:
+        the notes on the semitone grid go to the first piano, the quarter tones to the second.
+        Every note was measured in its recording: most are within 3 cents of the written pitch.
+      </p>
+      <p>
+        An interval example plays as written, then each interval again as a chord.
+        A pause stands for each <code>=</code> and barline.
+        The band that follows the notes sits on the chord sounding, as printed; where a printed
+        chord is played again (the starting chord before each choice in §41), the band goes back to it.
+      </p>
+      <h3>Keys</h3>
+      <dl class="keys">
+        <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>previous, next page</dd>
+        <dt><kbd>Space</kbd></dt><dd>play or stop the last example</dd>
+        <dt><kbd>Esc</kbd></dt><dd>stop</dd>
+      </dl>
+      <p class="about-files" id="about-files">
+        Each example's notation for bach.roll (Max) is in the list beside the page.
+      </p>
+      <!-- copyright notice (the user, 2 Dec 2026); no e-mail address by the user's wish -->
+      <h3>Copyright</h3>
+      <p class="about-rights">
+        This is a non-commercial study aid for students of microtonal harmony. The page images
+        are excerpts from Ivan Wyschnegradsky, <em>Manual of Quarter-Tone Harmony</em>, edited by
+        Noah Kaplan, translated by Rosalie Kaplan (Underwolf). Copyright in the text, translation
+        and edition belongs to their respective holders; they are reproduced here for teaching and
+        commentary only. The audio realizations, transcriptions and annotations are by Louis Goldford.
+        This site is not affiliated with or endorsed by the publisher or the rights holders.
+        Please buy the book.
+      </p>
+      <p class="about-rights">
+        If you hold rights in this material and want it changed or removed, please open an issue
+        on this site's GitHub repository and it will be taken down promptly.
+      </p>
+      <button class="pill" value="close">Close</button>
+    </form>
+  </dialog>
+
+  <audio id="audio" preload="none"></audio>
+
+  <script src="js/book.data.js?v=4"></script>
+  <script src="js/book.js?v=4"></script>
+</body>
+</html>
